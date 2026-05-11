@@ -6,7 +6,6 @@ from typing import List
 
 
 # 1. DOMAIN LAYER
-
 @dataclass
 class Track:
     title: str
@@ -15,7 +14,6 @@ class Track:
 
     def __str__(self):
         return f"{self.artist.upper()}  —  {self.title}"
-
 
 class Playlist:
     def __init__(self, name: str = "Мой Плейлист"):
@@ -26,8 +24,6 @@ class Playlist:
         if not track.title.strip() or not track.artist.strip():
             raise ValueError("Поля 'Артист' и 'Название' обязательны!")
         self.tracks.append(track)
-
-
 
 # LOGIC LAYER (Strategies)
 
@@ -49,10 +45,6 @@ class TextExport(ABC):
             f.write(f"--- {playlist.name} ---\n")
             for t in playlist.tracks:
                 f.write(f"{t} [{t.duration}]\n")
-
-
-
-# PRESENTATION LAYER (Modern UI)
 
 
 class ModernPlaylistApp:
